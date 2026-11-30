@@ -54,6 +54,9 @@ Ser autónomo en España es una carrera de obstáculos trimestral: tickets perdi
 | 🏷️ | Reglas automáticas ("todo lo de Repsol es combustible") | 📋 Planificado |
 | 🖥️ | Aplicación de escritorio con instalador | 📋 Planificado |
 | 📦 | Exportación para tu gestor (Excel + justificantes en ZIP) | ✅ Primera versión |
+| ✏️ | Edición de apuntes y de sus adjuntos | ✅ Primera versión |
+| 🔍 | Búsqueda y filtros por tipo y categoría | ✅ Primera versión |
+| 💾 | Copia de seguridad en un clic | ✅ Primera versión |
 | 🐳 | Versión self-hosted con Docker para tu servidor o NAS | 📋 Planificado |
 
 > Este proyecto está en sus primeras fases. Dale a ⭐ y a **Watch → Releases** para enterarte cuando salga la primera versión.
@@ -88,6 +91,12 @@ pnpm dev        # abre http://localhost:5173
 Para usarlo sin modo desarrollo: `pnpm build && pnpm start` y abre http://127.0.0.1:3210.
 Tus datos se guardan en la carpeta `data/` (base de datos SQLite y adjuntos). Para cambiarla, usa la variable `GESTIONOMO_DATA`.
 
+### 💾 Copia de seguridad
+
+Pulsa **Descargar copia de seguridad** al pie de la app: obtendrás un ZIP con la base de datos y todos tus adjuntos.
+
+Para **restaurarla**: cierra Gestionomo, borra de la carpeta `data/` los archivos `gestionomo.db-wal` y `gestionomo.db-shm` si existen, descomprime el ZIP dentro de `data/` (sustituyendo lo que haya) y vuelve a abrirlo.
+
 ## 🧱 Arquitectura
 
 Monorepo en TypeScript. Cada pieza es un paquete independiente que puedes reutilizar en tus propios proyectos.
@@ -109,7 +118,7 @@ Próximos paquetes: `ocr` (lectura de tickets), `bancos` (importadores, ¡añade
 ## 🗺️ Hoja de ruta
 
 - [x] **v0.1 — Registrar:** gastos, ingresos, categorías, adjuntos y estimación 303/130
-- [ ] **v0.2 — Trimestres:** ~~exportación para el gestor~~ ✅, edición de apuntes y avisos de plazos
+- [x] **v0.2 — Día a día:** exportación para el gestor, edición de apuntes, búsqueda y filtros, copia de seguridad
 - [ ] **v0.3 — Bancos:** importación de extractos y conciliación
 - [ ] **v0.4 — Tickets:** OCR local y reglas automáticas
 - [ ] **v1.0 — Estable:** instaladores firmados e imagen Docker oficial

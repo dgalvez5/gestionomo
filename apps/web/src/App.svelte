@@ -24,7 +24,27 @@
     }
   }
 
+  /** Apunte abierto en el formulario para editar; null = alta de uno nuevo. */
+  let editing = $state<Entry | null>(null);
+
+  function startEditing(entry: Entry) {
+    editing = entry;
+    // En pantallas estrechas el formulario queda arriba: lo hacemos visible.
+    document.querySelector("form")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  async function afterSave() {
+    editing = null;
+    await load();
+  }
+
+  async function afterDelete(id: number) {
+    if (editing?.id === id) editing = null;
+    await load();
+  }
+
   function move(step: -1 | 1) {
+    editing = null;
     let { year, quarter: q } = quarter;
     q += step;
     if (q < 1) { q = 4; year--; }
@@ -71,13 +91,19 @@
   {/if}
 
   <div class="columns">
-    <EntryForm {categories} onsaved={load} />
-    <EntryList {entries} ondeleted={load} />
+    <EntryForm {categories} {editing} onsaved={afterSave} oncancel={() => (editing = null)} />
+    <EntryList {entries} editingId={editing?.id ?? null} onedit={startEditing} ondeleted={afterDelete} />
   </div>
 </main>
 
 <footer class="muted">
-  Tus datos se guardan solo en este ordenador. · Gestionomo es software libre (AGPL-3.0).
+  <p>
+    Tus datos se guardan solo en este ordenador.
+    <a href={api.backupUrl()} download title="Descarga la base de datos y todos los adjuntos en un ZIP">
+      💾 Descargar copia de seguridad
+    </a>
+  </p>
+  <p>Gestionomo es software libre (AGPL-3.0).</p>
 </footer>
 
 <style>
@@ -153,5 +179,11 @@
     text-align: center;
     font-size: 0.8rem;
     padding: 2rem 1rem;
+  }
+  footer p { margin: 0.3rem 0; }
+  footer a {
+    color: var(--accent);
+    font-weight: 600;
+    margin-left: 0.4rem;
   }
 </style>

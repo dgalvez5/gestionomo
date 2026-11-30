@@ -6,8 +6,9 @@ import { fileURLToPath } from "node:url";
 import { serve } from "@hono/node-server";
 import { serveStatic } from "@hono/node-server/serve-static";
 import { Hono } from "hono";
-import { quarterOf, summarizeQuarter, validateNewEntry, type Quarter } from "@gestionomo/core";
+import { quarterOf, summarizeQuarter, validateNewEntry, type NewEntry, type Quarter } from "@gestionomo/core";
 import { buildQuarterExport } from "@gestionomo/export";
+import { buildBackup } from "./backup.ts";
 import { openDatabase } from "./db.ts";
 
 const ROOT = resolve(fileURLToPath(import.meta.url), "../../../..");
@@ -46,6 +47,37 @@ function quarterRange(q: Quarter): [string, string] {
   return [`${q.year}-${pad(startMonth)}-01`, `${q.year}-${pad(endMonth)}-${lastDay}`];
 }
 
+type ParsedEntryForm =
+  | { ok: true; value: NewEntry; file: File | null; removeAttachment: boolean }
+  | { ok: false; errors: Record<string, string> };
+
+/** Valida el formulario (alta o edición) y el posible adjunto, sin escribir nada en disco. */
+async function parseEntryForm(bodyPromise: Promise<Record<string, string | File>>): Promise<ParsedEntryForm> {
+  const body = await bodyPromise;
+  const result = validateNewEntry({
+    ...body,
+    baseCents: Number(body.baseCents),
+    vatRate: Number(body.vatRate),
+    withholdingRate: Number(body.withholdingRate ?? 0),
+  });
+  if (!result.ok) return result;
+
+  const file = body.attachment instanceof File && body.attachment.size > 0 ? body.attachment : null;
+  if (file) {
+    if (!ALLOWED_EXTENSIONS.has(extname(file.name).toLowerCase()))
+      return { ok: false, errors: { attachment: "Formato no admitido (PDF o imagen)." } };
+    if (file.size > MAX_ATTACHMENT_BYTES) return { ok: false, errors: { attachment: "El archivo supera los 15 MB." } };
+  }
+  return { ok: true, value: result.value, file, removeAttachment: body.removeAttachment === "true" };
+}
+
+async function saveAttachment(file: File): Promise<string> {
+  // Nombre aleatorio: nunca usamos el nombre que manda el cliente como ruta.
+  const name = `${randomUUID()}${extname(file.name).toLowerCase()}`;
+  await writeFile(join(ATTACHMENTS_DIR, name), Buffer.from(await file.arrayBuffer()));
+  return name;
+}
+
 const api = new Hono()
   .get("/entries", (c) => {
     const q = parseQuarter(c.req.query("year"), c.req.query("quarter"));
@@ -53,29 +85,27 @@ const api = new Hono()
   })
 
   .post("/entries", async (c) => {
-    const body = await c.req.parseBody();
-    const result = validateNewEntry({
-      ...body,
-      baseCents: Number(body.baseCents),
-      vatRate: Number(body.vatRate),
-      withholdingRate: Number(body.withholdingRate ?? 0),
-    });
-    if (!result.ok) return c.json({ errors: result.errors }, 400);
+    const parsed = await parseEntryForm(c.req.parseBody());
+    if (!parsed.ok) return c.json({ errors: parsed.errors }, 400);
+    const attachment = parsed.file ? await saveAttachment(parsed.file) : null;
+    return c.json(db.insertEntry(parsed.value, attachment), 201);
+  })
 
-    let attachment: string | null = null;
-    const file = body.attachment;
-    if (file instanceof File && file.size > 0) {
-      const ext = extname(file.name).toLowerCase();
-      if (!ALLOWED_EXTENSIONS.has(ext))
-        return c.json({ errors: { attachment: "Formato no admitido (PDF o imagen)." } }, 400);
-      if (file.size > MAX_ATTACHMENT_BYTES)
-        return c.json({ errors: { attachment: "El archivo supera los 15 MB." } }, 400);
-      // Nombre aleatorio: nunca usamos el nombre que manda el cliente como ruta.
-      attachment = `${randomUUID()}${ext}`;
-      await writeFile(join(ATTACHMENTS_DIR, attachment), Buffer.from(await file.arrayBuffer()));
-    }
+  .put("/entries/:id", async (c) => {
+    const existing = db.getEntry(Number(c.req.param("id")));
+    if (!existing) return c.json({ error: "No encontrado" }, 404);
+    const parsed = await parseEntryForm(c.req.parseBody());
+    if (!parsed.ok) return c.json({ errors: parsed.errors }, 400);
 
-    return c.json(db.insertEntry(result.value, attachment), 201);
+    // Adjunto: se sustituye si llega uno nuevo, se quita si se pide, y si no se conserva.
+    let attachment = existing.attachment;
+    if (parsed.file) attachment = await saveAttachment(parsed.file);
+    else if (parsed.removeAttachment) attachment = null;
+
+    const updated = db.updateEntry(existing.id, parsed.value, attachment);
+    if (existing.attachment && existing.attachment !== attachment)
+      await unlink(join(ATTACHMENTS_DIR, existing.attachment)).catch(() => {});
+    return c.json(updated);
   })
 
   .delete("/entries/:id", async (c) => {
@@ -103,6 +133,14 @@ const api = new Hono()
   })
 
   .get("/categories", (c) => c.json(db.listCategories()))
+
+  .get("/backup", async (c) => {
+    const { fileName, zip } = await buildBackup(db, ATTACHMENTS_DIR);
+    return c.body(zip as Uint8Array<ArrayBuffer>, 200, {
+      "Content-Type": "application/zip",
+      "Content-Disposition": `attachment; filename="${fileName}"`,
+    });
+  })
 
   .get("/export", async (c) => {
     const q = parseQuarter(c.req.query("year"), c.req.query("quarter"));

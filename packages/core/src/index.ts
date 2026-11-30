@@ -3,6 +3,7 @@ export * from "./money.ts";
 export * from "./quarter.ts";
 export * from "./taxes.ts";
 export * from "./validation.ts";
+export * from "./filter.ts";
 
 /** Categorías de gasto sugeridas. El usuario puede escribir otras. */
 export const DEFAULT_CATEGORIES = [

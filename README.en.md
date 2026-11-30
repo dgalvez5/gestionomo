@@ -52,6 +52,9 @@ Spain has around three million *autónomos* (self-employed workers). Every quart
 | 🏷️ | Auto-rules ("everything from Repsol is fuel") | 📋 Planned |
 | 🖥️ | Desktop app with installer | 📋 Planned |
 | 📦 | Export for your accountant (spreadsheet + receipts ZIP) | ✅ First version |
+| ✏️ | Edit entries and their attachments | ✅ First version |
+| 🔍 | Search and filters by type and category | ✅ First version |
+| 💾 | One-click backup | ✅ First version |
 | 🐳 | Self-hosted Docker image for your server or NAS | 📋 Planned |
 
 ## ⚠️ What Gestionomo is not
@@ -84,6 +87,12 @@ pnpm dev        # opens http://localhost:5173
 Production-like run: `pnpm build && pnpm start`, then open http://127.0.0.1:3210.
 Data (SQLite database and attachments) lives in `data/`; override with `GESTIONOMO_DATA`.
 
+### 💾 Backup
+
+Click **Descargar copia de seguridad** (download backup) at the bottom of the app to get a ZIP with the database and all attachments.
+
+To **restore**: close Gestionomo, delete `gestionomo.db-wal` and `gestionomo.db-shm` from `data/` if present, unzip the backup into `data/` (replacing its contents) and start it again.
+
 ## 🧱 Architecture
 
 A TypeScript monorepo. Every package is independent and reusable.
@@ -107,7 +116,7 @@ Identifiers, commits and issues are in English; code comments may be in Spanish.
 ## 🗺️ Roadmap
 
 - [x] **v0.1 — Record:** expenses, income, categories, attachments, 303/130 estimates
-- [ ] **v0.2 — Quarters:** ~~accountant export~~ ✅, editing entries, deadline reminders
+- [x] **v0.2 — Everyday use:** accountant export, editing entries, search and filters, backup
 - [ ] **v0.3 — Banks:** statement import and reconciliation
 - [ ] **v0.4 — Receipts:** local OCR and auto-rules
 - [ ] **v1.0 — Stable:** signed installers and official Docker image

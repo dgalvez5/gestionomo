@@ -6,11 +6,24 @@
     formatEuros,
     parseEuros,
     percentOf,
+    type Entry,
     type EntryKind,
   } from "@gestionomo/core";
+  import { untrack } from "svelte";
   import { api, ApiError } from "./api";
 
-  let { categories = [], onsaved }: { categories?: string[]; onsaved: () => void } = $props();
+  let {
+    categories = [],
+    editing = null,
+    onsaved,
+    oncancel,
+  }: {
+    categories?: string[];
+    /** Apunte que se está editando; null = alta de un apunte nuevo. */
+    editing?: Entry | null;
+    onsaved: () => void;
+    oncancel: () => void;
+  } = $props();
 
   const today = () => new Date().toISOString().slice(0, 10);
 
@@ -39,8 +52,50 @@
   });
   const allCategories = $derived([...new Set([...DEFAULT_CATEGORIES, ...categories])]);
 
+  /** Adjunto que ya tenía el apunte en edición, y si el usuario ha pedido quitarlo. */
+  let currentAttachment = $state<string | null>(null);
+  let removeAttachment = $state(false);
+
+  const centsToInput = (cents: number) => (cents / 100).toFixed(2).replace(".", ",");
+
+  function clearFile() {
+    file = null;
+    if (fileInput) fileInput.value = "";
+  }
+
+  function fillFrom(e: Entry) {
+    kind = e.kind;
+    date = e.date;
+    counterparty = e.counterparty;
+    description = e.description;
+    category = e.kind === "expense" ? e.category : "";
+    amount = centsToInput(e.baseCents);
+    vatRate = e.vatRate;
+    withholdingRate = e.kind === "income" ? e.withholdingRate : 15;
+    deductible = e.deductible;
+    currentAttachment = e.attachment;
+    removeAttachment = false;
+    errors = {};
+    clearFile();
+  }
+
+  function resetForNew() {
+    counterparty = description = amount = "";
+    currentAttachment = null;
+    removeAttachment = false;
+    errors = {};
+    clearFile();
+  }
+
+  // Al elegir un apunte para editar (o cancelar), se rellena o se limpia el formulario.
+  $effect(() => {
+    const e = editing;
+    untrack(() => (e ? fillFrom(e) : resetForNew()));
+  });
+
   function pickFile(f: File | undefined | null) {
     file = f ?? null;
+    if (file) removeAttachment = false;
   }
 
   async function submit(event: SubmitEvent) {
@@ -62,13 +117,13 @@
     form.set("withholdingRate", String(kind === "income" ? withholdingRate : 0));
     form.set("deductible", String(deductible));
     if (file) form.set("attachment", file);
+    if (removeAttachment) form.set("removeAttachment", "true");
 
     saving = true;
     try {
-      await api.createEntry(form);
-      counterparty = description = amount = "";
-      file = null;
-      if (fileInput) fileInput.value = "";
+      if (editing) await api.updateEntry(editing.id, form);
+      else await api.createEntry(form);
+      resetForNew();
       onsaved();
     } catch (e) {
       errors = e instanceof ApiError ? e.errors : { general: "No se ha podido guardar." };
@@ -78,7 +133,14 @@
   }
 </script>
 
-<form class="card" onsubmit={submit}>
+<form class="card" class:editing={editing !== null} onsubmit={submit}>
+  {#if editing}
+    <div class="edit-banner">
+      <span>✏️ Editando <strong>{editing.counterparty}</strong></span>
+      <button type="button" class="link" onclick={oncancel}>Cancelar</button>
+    </div>
+  {/if}
+
   <div class="tabs" role="radiogroup" aria-label="Tipo de apunte">
     <button type="button" role="radio" aria-checked={kind === "expense"} class:active={kind === "expense"} onclick={() => (kind = "expense")}>
       Gasto
@@ -160,17 +222,33 @@
     />
     {#if file}
       📎 <strong>{file.name}</strong>
+      {#if currentAttachment}<span class="muted">(sustituirá al actual)</span>{/if}
+    {:else if currentAttachment && !removeAttachment}
+      📄 Arrastra aquí otro archivo para sustituir el actual
     {:else}
       📄 Arrastra aquí el ticket o la factura <span class="muted">(PDF o imagen)</span>
     {/if}
   </label>
+  {#if currentAttachment && !file}
+    <div class="current-attachment">
+      {#if removeAttachment}
+        <span class="muted">El adjunto se quitará al guardar.</span>
+        <button type="button" class="link" onclick={() => (removeAttachment = false)}>Deshacer</button>
+      {:else}
+        <a href={api.attachmentUrl(currentAttachment)} target="_blank" rel="noopener">📎 Ver adjunto actual</a>
+        <button type="button" class="link danger" onclick={() => (removeAttachment = true)}>Quitar</button>
+      {/if}
+    </div>
+  {/if}
   {#if errors.attachment}<span class="error">{errors.attachment}</span>{/if}
 
   <div class="footer">
     <span class="muted num">
       {#if total !== null}Total {kind === "income" && withholdingRate > 0 ? "a cobrar" : "factura"}: <strong>{formatEuros(total)}</strong>{/if}
     </span>
-    <button class="primary" disabled={saving}>{saving ? "Guardando…" : "Guardar"}</button>
+    <button class="primary" disabled={saving}>
+      {saving ? "Guardando…" : editing ? "Guardar cambios" : "Guardar"}
+    </button>
   </div>
   {#if errors.general}<p class="error">{errors.general}</p>{/if}
 </form>
@@ -241,6 +319,40 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+  }
+  form.editing {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .edit-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--accent-soft);
+    border-radius: 8px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9rem;
+  }
+  .current-attachment {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    font-size: 0.85rem;
+    margin-top: -0.4rem;
+  }
+  .current-attachment a {
+    color: var(--accent);
+  }
+  .link {
+    border: none;
+    background: none;
+    padding: 0;
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: underline;
+  }
+  .link.danger {
+    color: var(--expense);
   }
   .error {
     color: var(--expense);

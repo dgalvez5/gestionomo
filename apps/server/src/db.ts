@@ -92,8 +92,28 @@ export function openDatabase(file: string) {
       return this.getEntry(Number(result.lastInsertRowid))!;
     },
 
+    updateEntry(id: number, e: NewEntry, attachment: string | null): Entry | undefined {
+      const changes = db
+        .prepare(
+          `UPDATE entries SET kind = ?, date = ?, counterparty = ?, description = ?, category = ?,
+             base_cents = ?, vat_rate = ?, withholding_rate = ?, deductible = ?, attachment = ?
+           WHERE id = ?`,
+        )
+        .run(e.kind, e.date, e.counterparty, e.description, e.category, e.baseCents, e.vatRate, e.withholdingRate, e.deductible ? 1 : 0, attachment, id).changes;
+      return changes > 0 ? this.getEntry(id) : undefined;
+    },
+
+    /** Copia consistente de la base de datos aunque esté en uso (incluye lo pendiente del WAL). */
+    snapshotTo(file: string): void {
+      db.prepare("VACUUM INTO ?").run(file);
+    },
+
     deleteEntry(id: number): boolean {
       return db.prepare("DELETE FROM entries WHERE id = ?").run(id).changes > 0;
+    },
+
+    close(): void {
+      db.close();
     },
 
     listCategories(): string[] {
