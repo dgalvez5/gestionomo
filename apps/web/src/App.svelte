@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { quarterLabel, quarterOf, type Entry, type Quarter, type QuarterSummary } from "@calderilla/core";
+  import { quarterLabel, quarterOf, type Entry, type Quarter, type QuarterSummary } from "@gestionomo/core";
   import { api } from "./lib/api";
   import EntryForm from "./lib/EntryForm.svelte";
   import EntryList from "./lib/EntryList.svelte";
@@ -42,7 +42,7 @@
 <header>
   <div class="brand">
     <img src="/favicon.svg" alt="" width="32" height="32" />
-    <h1>Calderilla</h1>
+    <h1>Gestionomo</h1>
   </div>
   <nav class="quarter" aria-label="Trimestre">
     <button onclick={() => move(-1)} aria-label="Trimestre anterior">‹</button>
@@ -67,7 +67,7 @@
 </main>
 
 <footer class="muted">
-  Tus datos se guardan solo en este ordenador. · Calderilla es software libre (AGPL-3.0).
+  Tus datos se guardan solo en este ordenador. · Gestionomo es software libre (AGPL-3.0).
 </footer>
 
 <style>

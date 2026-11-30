@@ -7,7 +7,7 @@
     parseEuros,
     percentOf,
     type EntryKind,
-  } from "@calderilla/core";
+  } from "@gestionomo/core";
   import { api, ApiError } from "./api";
 
   let { categories = [], onsaved }: { categories?: string[]; onsaved: () => void } = $props();

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { formatEuros, type Entry } from "@calderilla/core";
+  import { formatEuros, type Entry } from "@gestionomo/core";
   import { api } from "./api";
 
   let { entries, ondeleted }: { entries: Entry[]; ondeleted: () => void } = $props();

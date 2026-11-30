@@ -10,7 +10,7 @@ importers:
 
   apps/server:
     dependencies:
-      '@calderilla/core':
+      '@gestionomo/core':
         specifier: workspace:*
         version: link:../../packages/core
       '@hono/node-server':
@@ -32,7 +32,7 @@ importers:
 
   apps/web:
     dependencies:
-      '@calderilla/core':
+      '@gestionomo/core':
         specifier: workspace:*
         version: link:../../packages/core
     devDependencies:

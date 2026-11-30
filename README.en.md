@@ -1,9 +1,9 @@
 <div align="center">
 
 <!-- Replace with your logo when ready -->
-<img src="docs/assets/logo.svg" alt="Calderilla" width="96" />
+<img src="docs/assets/logo.svg" alt="Gestionomo" width="96" />
 
-# Calderilla
+# Gestionomo
 
 [Español](README.md) · **English**
 
@@ -15,21 +15,21 @@ No accounts. No subscriptions. Your data never leaves your machine.
 [![Status](https://img.shields.io/badge/status-in%20development-orange.svg)](#️-roadmap)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Platforms](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Docker-555)](#-installation)
-[![Stars](https://img.shields.io/github/stars/dgalvez5/calderilla?style=social)](https://github.com/dgalvez5/calderilla)
+[![Stars](https://img.shields.io/github/stars/dgalvez5/gestionomo?style=social)](https://github.com/dgalvez5/gestionomo)
 
-<img src="docs/assets/demo.gif" alt="Adding a receipt in Calderilla" width="760" />
+<img src="docs/assets/demo.gif" alt="Adding a receipt in Gestionomo" width="760" />
 
 </div>
 
 ---
 
-> *Calderilla* is Spanish for "small change": the coins that pile up in your pocket. Like receipts do.
+> *Gestionomo* blends "gestión" (management) and "autónomo" (self-employed): the back office of a Spanish freelancer.
 
 ## Why?
 
 Spain has around three million *autónomos* (self-employed workers). Every quarter they file VAT (Modelo 303) and income-tax prepayments (Modelo 130), usually with a shoebox of receipts, a bank export nobody understands, and a cloud subscription they resent paying for.
 
-**Calderilla is the free, local-first alternative:**
+**Gestionomo is the free, local-first alternative:**
 
 - 🏠 **Truly local.** All your data lives in a single SQLite file. Back it up by copying it.
 - 🧾 **Receipt to expense in seconds.** On-device OCR for receipts and supplier invoices.
@@ -52,9 +52,9 @@ Spain has around three million *autónomos* (self-employed workers). Every quart
 | 📦 | Export for your accountant (spreadsheet + receipts ZIP) | 📋 Planned |
 | 🐳 | Self-hosted Docker image for your server or NAS | 📋 Planned |
 
-## ⚠️ What Calderilla is not
+## ⚠️ What Gestionomo is not
 
-- **It does not issue invoices.** Calderilla records and organizes income and expenses. It is not an invoicing system (*SIF*) under Spain's Royal Decree 1007/2023 (*Verifactu*).
+- **It does not issue invoices.** Gestionomo records and organizes income and expenses. It is not an invoicing system (*SIF*) under Spain's Royal Decree 1007/2023 (*Verifactu*).
 - **It does not file taxes.** Tax figures are **estimates** to help you plan. Filing is up to you or your accountant.
 - **It is not tax advice.** Provided as-is, without warranty.
 
@@ -62,19 +62,19 @@ Spain has around three million *autónomos* (self-employed workers). Every quart
 
 > ⏳ No releases yet. Watch the repo (**Watch → Releases**) to be notified.
 
-**Desktop** (Windows, macOS, Linux): download the installer from [Releases](https://github.com/dgalvez5/calderilla/releases).
+**Desktop** (Windows, macOS, Linux): download the installer from [Releases](https://github.com/dgalvez5/gestionomo/releases).
 
 **Self-hosted:**
 
 ```bash
-docker run -d -p 8080:8080 -v ./data:/data ghcr.io/dgalvez5/calderilla
+docker run -d -p 8080:8080 -v ./data:/data ghcr.io/dgalvez5/gestionomo
 ```
 
 **From source:**
 
 ```bash
-git clone https://github.com/dgalvez5/calderilla.git
-cd calderilla
+git clone https://github.com/dgalvez5/gestionomo.git
+cd gestionomo
 pnpm install
 pnpm dev
 ```
@@ -84,7 +84,7 @@ pnpm dev
 A TypeScript monorepo. Every package is independent and reusable.
 
 ```
-calderilla/
+gestionomo/
 ├─ apps/
 │  ├─ desktop/        → desktop app (Electron)
 │  ├─ server/         → local / self-hosted server (Node)
@@ -119,7 +119,7 @@ You don't need to be Spanish, or a freelancer, to help. Good places to start:
 - 🏦 **Bank importers:** each one is a small, self-contained parser.
 - 🧪 **Tests:** especially for tax calculations.
 
-Look for [`good first issue`](https://github.com/dgalvez5/calderilla/labels/good%20first%20issue) and read [CONTRIBUTING.md](CONTRIBUTING.md). Issues and PRs are welcome in English or Spanish.
+Look for [`good first issue`](https://github.com/dgalvez5/gestionomo/labels/good%20first%20issue) and read [CONTRIBUTING.md](CONTRIBUTING.md). Issues and PRs are welcome in English or Spanish.
 
 ## 📄 License
 

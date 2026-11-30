@@ -1,13 +1,14 @@
 <div align="center">
 
 <!-- Sustituye por tu logo cuando lo tengas -->
-<img src="docs/assets/logo.svg" alt="Calderilla" width="96" />
+<img src="docs/assets/logo.svg" alt="Gestionomo" width="96" />
 
-# Calderilla
+# Gestionomo
 
 **Español** · [English](README.en.md)
 
-**Tus gastos y tus trimestres de autónomo, en tu ordenador.**
+**La gestión del autónomo, en tu ordenador.**
+Gastos, ingresos y trimestres hoy; clientes mañana.
 Haz foto al ticket, importa el banco y llega al 20 de abril sabiendo cuánto vas a pagar.
 Sin cuentas. Sin suscripciones. Sin mandar tus datos a la nube de nadie.
 
@@ -15,12 +16,12 @@ Sin cuentas. Sin suscripciones. Sin mandar tus datos a la nube de nadie.
 [![Estado](https://img.shields.io/badge/estado-en%20desarrollo-orange.svg)](#️-hoja-de-ruta)
 [![PRs bienvenidas](https://img.shields.io/badge/PRs-bienvenidas-brightgreen.svg)](CONTRIBUTING.md)
 [![Plataformas](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Docker-555)](#-instalación)
-[![Stars](https://img.shields.io/github/stars/dgalvez5/calderilla?style=social)](https://github.com/dgalvez5/calderilla)
+[![Stars](https://img.shields.io/github/stars/dgalvez5/gestionomo?style=social)](https://github.com/dgalvez5/gestionomo)
 
-[Instalación](#-instalación) · [Funciones](#-qué-hace) · [Qué no es](#️-qué-no-es-calderilla) · [Hoja de ruta](#️-hoja-de-ruta) · [Contribuir](#-contribuir)
+[Instalación](#-instalación) · [Funciones](#-qué-hace) · [Qué no es](#️-qué-no-es-gestionomo) · [Hoja de ruta](#️-hoja-de-ruta) · [Contribuir](#-contribuir)
 
 <!-- Un GIF de 5-10 segundos: arrastrar un ticket → aparece el gasto → el resumen del trimestre se actualiza -->
-<img src="docs/assets/demo.gif" alt="Añadiendo un ticket en Calderilla" width="760" />
+<img src="docs/assets/demo.gif" alt="Añadiendo un ticket en Gestionomo" width="760" />
 
 </div>
 
@@ -30,7 +31,7 @@ Sin cuentas. Sin suscripciones. Sin mandar tus datos a la nube de nadie.
 
 Ser autónomo en España es una carrera de obstáculos trimestral: tickets perdidos en el bolso, extractos del banco que nadie entiende, el gestor pidiéndote "todo lo del trimestre" y la sorpresa del 303 cuando ya es tarde.
 
-**Calderilla pone orden sin quitarte el control:**
+**Gestionomo pone orden sin quitarte el control:**
 
 - 🏠 **Local de verdad.** Tus datos viven en un único archivo en tu ordenador. Haz copia de seguridad con copiar y pegar.
 - 🧾 **Del ticket al gasto en segundos.** Lectura automática de tickets y facturas recibidas, sin salir de tu máquina.
@@ -55,29 +56,29 @@ Ser autónomo en España es una carrera de obstáculos trimestral: tickets perdi
 
 > Este proyecto está en sus primeras fases. Dale a ⭐ y a **Watch → Releases** para enterarte cuando salga la primera versión.
 
-## ⚠️ Qué no es Calderilla
+## ⚠️ Qué no es Gestionomo
 
-- **No emite facturas.** Calderilla registra y organiza tus ingresos y gastos, pero no es un programa de facturación ni un sistema informático de facturación (SIF) en el sentido del RD 1007/2023 (Verifactu). Para emitir tus facturas usa un programa que cumpla la normativa y luego importa los datos a Calderilla.
+- **No emite facturas.** Gestionomo registra y organiza tus ingresos y gastos, pero no es un programa de facturación ni un sistema informático de facturación (SIF) en el sentido del RD 1007/2023 (Verifactu). Para emitir tus facturas usa un programa que cumpla la normativa y luego importa los datos a Gestionomo.
 - **No presenta impuestos.** Las cifras del 303 y el 130 son **estimaciones orientativas** para que no te lleves sorpresas. La presentación la haces tú o tu gestor.
 - **No es asesoramiento fiscal.** Se ofrece tal cual, sin garantía. Ante cualquier duda, consulta a un profesional.
 
 ## 📦 Instalación
 
-> ⏳ Todavía no hay versiones publicadas. Cuando las haya, aparecerán en [Releases](https://github.com/dgalvez5/calderilla/releases).
+> ⏳ Todavía no hay versiones publicadas. Cuando las haya, aparecerán en [Releases](https://github.com/dgalvez5/gestionomo/releases).
 
 **Escritorio** (Windows, macOS, Linux): descarga el instalador de tu sistema desde Releases y ábrelo. Nada más.
 
 **Self-hosted** (servidor, NAS, Raspberry Pi):
 
 ```bash
-docker run -d -p 8080:8080 -v ./datos:/data ghcr.io/dgalvez5/calderilla
+docker run -d -p 8080:8080 -v ./datos:/data ghcr.io/dgalvez5/gestionomo
 ```
 
 **Desde el código:**
 
 ```bash
-git clone https://github.com/dgalvez5/calderilla.git
-cd calderilla
+git clone https://github.com/dgalvez5/gestionomo.git
+cd gestionomo
 pnpm install
 pnpm dev
 ```
@@ -87,7 +88,7 @@ pnpm dev
 Monorepo en TypeScript. Cada pieza es un paquete independiente que puedes reutilizar en tus propios proyectos.
 
 ```
-calderilla/
+gestionomo/
 ├─ apps/
 │  ├─ desktop/        → aplicación de escritorio (Electron)
 │  ├─ server/         → servidor local / self-hosted (Node)
@@ -113,7 +114,7 @@ calderilla/
 
 **Más adelante, en estudio:** clientes y oportunidades (mini CRM) y emisión de facturas. Este último punto solo llegará cuando pueda hacerse cumpliendo la normativa Verifactu con todas las garantías.
 
-¿Echas algo en falta? [Abre una propuesta](https://github.com/dgalvez5/calderilla/issues/new).
+¿Echas algo en falta? [Abre una propuesta](https://github.com/dgalvez5/gestionomo/issues/new).
 
 ## 🤝 Contribuir
 
@@ -124,7 +125,7 @@ calderilla/
 - 📚 **¿Eres gestor o asesor fiscal?** Tu revisión de los cálculos vale oro.
 - 🎨 **¿Diseñas?** La interfaz necesita cariño.
 
-Busca las etiquetas [`good first issue`](https://github.com/dgalvez5/calderilla/labels/good%20first%20issue) y lee [CONTRIBUTING.md](CONTRIBUTING.md) antes de empezar.
+Busca las etiquetas [`good first issue`](https://github.com/dgalvez5/gestionomo/labels/good%20first%20issue) y lee [CONTRIBUTING.md](CONTRIBUTING.md) antes de empezar.
 
 ## 📄 Licencia
 

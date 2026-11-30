@@ -1,4 +1,4 @@
-# Cómo contribuir a Calderilla
+# Cómo contribuir a Gestionomo
 
 ¡Gracias por querer ayudar! 🪙 *(English speakers: issues and PRs are welcome in English too.)*
 
@@ -19,7 +19,7 @@ pnpm typecheck   # comprobación de tipos
 - **Los importes siempre en céntimos** (enteros). Nunca uses decimales para dinero.
 - **Nombres de código en inglés**, términos fiscales en español (`modelo303`, `irpf`, `norma43`). Los comentarios pueden ir en español.
 - **Nada sale del ordenador del usuario.** No añadas analíticas, telemetría ni llamadas a servicios externos sin discutirlo antes en un issue.
-- **Calderilla no emite facturas.** No aceptamos funciones que la conviertan en un sistema de facturación (Verifactu) sin un plan previo acordado.
+- **Gestionomo no emite facturas.** No aceptamos funciones que la conviertan en un sistema de facturación (Verifactu) sin un plan previo acordado.
 
 ## Antes de abrir un pull request
 

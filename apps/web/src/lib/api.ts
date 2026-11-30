@@ -1,4 +1,4 @@
-import type { Entry, Quarter, QuarterSummary } from "@calderilla/core";
+import type { Entry, Quarter, QuarterSummary } from "@gestionomo/core";
 
 export class ApiError extends Error {
   constructor(public errors: Record<string, string>) {

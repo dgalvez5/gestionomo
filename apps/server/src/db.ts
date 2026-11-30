@@ -1,5 +1,5 @@
 import { DatabaseSync } from "node:sqlite";
-import type { Entry, NewEntry } from "@calderilla/core";
+import type { Entry, NewEntry } from "@gestionomo/core";
 
 /** Fila tal y como está en SQLite (snake_case, booleanos como 0/1). */
 interface EntryRow {

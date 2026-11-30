@@ -6,11 +6,11 @@ import { fileURLToPath } from "node:url";
 import { serve } from "@hono/node-server";
 import { serveStatic } from "@hono/node-server/serve-static";
 import { Hono } from "hono";
-import { quarterOf, summarizeQuarter, validateNewEntry, type Quarter } from "@calderilla/core";
+import { quarterOf, summarizeQuarter, validateNewEntry, type Quarter } from "@gestionomo/core";
 import { openDatabase } from "./db.ts";
 
 const ROOT = resolve(fileURLToPath(import.meta.url), "../../../..");
-const DATA_DIR = resolve(process.env.CALDERILLA_DATA ?? join(ROOT, "data"));
+const DATA_DIR = resolve(process.env.GESTIONOMO_DATA ?? join(ROOT, "data"));
 const ATTACHMENTS_DIR = join(DATA_DIR, "adjuntos");
 const WEB_DIST = join(ROOT, "apps/web/dist");
 const PORT = Number(process.env.PORT ?? 3210);
@@ -28,7 +28,7 @@ const MIME: Record<string, string> = {
 };
 
 mkdirSync(ATTACHMENTS_DIR, { recursive: true });
-const db = openDatabase(join(DATA_DIR, "calderilla.db"));
+const db = openDatabase(join(DATA_DIR, "gestionomo.db"));
 
 function parseQuarter(year?: string, quarter?: string): Quarter {
   const now = quarterOf(new Date().toISOString().slice(0, 10));
@@ -111,6 +111,6 @@ if (existsSync(WEB_DIST)) {
 }
 
 serve({ fetch: app.fetch, port: PORT, hostname: HOST }, (info) => {
-  console.log(`🪙 Calderilla en http://${HOST}:${info.port}`);
+  console.log(`🪙 Gestionomo en http://${HOST}:${info.port}`);
   console.log(`   Datos en ${DATA_DIR}`);
 });

@@ -1,5 +1,5 @@
 {
-  "name": "@calderilla/web",
+  "name": "@gestionomo/web",
   "version": "0.1.0",
   "private": true,
   "license": "AGPL-3.0-only",
@@ -12,7 +12,7 @@
     "test": "echo \"(sin tests todavía)\""
   },
   "dependencies": {
-    "@calderilla/core": "workspace:*"
+    "@gestionomo/core": "workspace:*"
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^6.2.0",

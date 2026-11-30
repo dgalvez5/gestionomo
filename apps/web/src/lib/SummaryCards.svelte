@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { filingDeadline, formatEuros, type QuarterSummary } from "@calderilla/core";
+  import { filingDeadline, formatEuros, type QuarterSummary } from "@gestionomo/core";
 
   let { summary }: { summary: QuarterSummary } = $props();
 

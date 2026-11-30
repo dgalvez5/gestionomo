@@ -1,5 +1,5 @@
 {
-  "name": "calderilla",
+  "name": "gestionomo",
   "private": true,
   "description": "Gastos y trimestres para autónomos, en tu ordenador.",
   "license": "AGPL-3.0-only",
@@ -9,9 +9,9 @@
     "node": ">=22.13"
   },
   "scripts": {
-    "dev": "pnpm --parallel --filter @calderilla/server --filter @calderilla/web dev",
-    "build": "pnpm --filter @calderilla/web build",
-    "start": "pnpm --filter @calderilla/server start",
+    "dev": "pnpm --parallel --filter @gestionomo/server --filter @gestionomo/web dev",
+    "build": "pnpm --filter @gestionomo/web build",
+    "start": "pnpm --filter @gestionomo/server start",
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck"
   }
