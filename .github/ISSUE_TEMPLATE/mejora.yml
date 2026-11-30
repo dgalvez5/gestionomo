@@ -1,0 +1,30 @@
+name: 💡 Propuesta de mejora
+description: Una idea para que Gestionomo te ahorre más tiempo
+labels: ["mejora"]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: ¿Qué problema tienes?
+      description: Empieza por el problema, no por la solución. Ej. "Cada mes meto a mano las mismas 6 suscripciones".
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: ¿Cómo te gustaría resolverlo?
+  - type: dropdown
+    id: perfil
+    attributes:
+      label: ¿Quién eres?
+      options:
+        - Autónomo/a
+        - Gestor/a o asesor/a fiscal
+        - Desarrollador/a
+        - Otro
+  - type: checkboxes
+    id: ayuda
+    attributes:
+      label: ¿Te animas?
+      options:
+        - label: Me gustaría implementarlo yo (con algo de orientación)

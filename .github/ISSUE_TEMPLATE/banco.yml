@@ -1,0 +1,53 @@
+name: 🏦 Mi banco no está soportado
+description: Pide un importador de extractos para tu banco
+labels: ["banco", "importador"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## ⚠️ Antes de nada: protege tus datos
+        Un extracto bancario contiene **datos personales y financieros**. **Nunca subas un extracto real.**
+
+        Lo que necesitamos es la **estructura** del archivo, no tus movimientos:
+        1. Abre el CSV o Excel que descargas de tu banco.
+        2. Deja la fila de cabecera y **2 o 3 movimientos**.
+        3. **Inventa** los importes, conceptos, nombres e IBAN (cambia todos los dígitos).
+        4. Pega el resultado abajo.
+  - type: input
+    id: banco
+    attributes:
+      label: Banco
+      placeholder: "BBVA, Santander, CaixaBank, ING, Sabadell, Openbank…"
+    validations:
+      required: true
+  - type: dropdown
+    id: formato
+    attributes:
+      label: Formato del archivo
+      options:
+        - CSV
+        - Excel (.xlsx / .xls)
+        - Norma 43 (.n43 / .aea / .txt)
+        - No lo sé
+    validations:
+      required: true
+  - type: textarea
+    id: muestra
+    attributes:
+      label: Muestra ANONIMIZADA
+      description: Cabecera + 2 o 3 filas con datos inventados.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: como
+    attributes:
+      label: ¿Cómo lo descargas?
+      description: Ruta en la web o app del banco (ej. Cuentas → Movimientos → Descargar → CSV).
+  - type: checkboxes
+    id: confirmacion
+    attributes:
+      label: Confirmación
+      options:
+        - label: He sustituido todos los importes, nombres, conceptos y números de cuenta por datos inventados.
+          required: true

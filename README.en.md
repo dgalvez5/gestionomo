@@ -11,6 +11,7 @@
 Snap a receipt, import your bank statement, and know what you'll owe before the deadline.
 No accounts. No subscriptions. Your data never leaves your machine.
 
+[![Tests](https://github.com/dgalvez5/gestionomo/actions/workflows/ci.yml/badge.svg)](https://github.com/dgalvez5/gestionomo/actions/workflows/ci.yml)
 [![License: AGPL v3](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
 [![Status](https://img.shields.io/badge/status-in%20development-orange.svg)](#️-roadmap)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)

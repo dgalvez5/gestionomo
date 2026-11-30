@@ -12,6 +12,7 @@ Gastos, ingresos y trimestres hoy; clientes mañana.
 Haz foto al ticket, importa el banco y llega al 20 de abril sabiendo cuánto vas a pagar.
 Sin cuentas. Sin suscripciones. Sin mandar tus datos a la nube de nadie.
 
+[![Tests](https://github.com/dgalvez5/gestionomo/actions/workflows/ci.yml/badge.svg)](https://github.com/dgalvez5/gestionomo/actions/workflows/ci.yml)
 [![Licencia: AGPL v3](https://img.shields.io/badge/licencia-AGPL--3.0-blue.svg)](LICENSE)
 [![Estado](https://img.shields.io/badge/estado-en%20desarrollo-orange.svg)](#️-hoja-de-ruta)
 [![PRs bienvenidas](https://img.shields.io/badge/PRs-bienvenidas-brightgreen.svg)](CONTRIBUTING.md)

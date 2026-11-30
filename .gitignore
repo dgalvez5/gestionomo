@@ -15,3 +15,6 @@ data/
 
 # Ejemplos de exportación descomprimidos
 Gestionomo_*/
+
+# Script local para publicar en GitHub (no forma parte del proyecto)
+publicar-en-github.sh
