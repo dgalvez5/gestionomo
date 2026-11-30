@@ -1,0 +1,88 @@
+:root {
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --border: #e9e2d6;
+  --text: #2b2620;
+  --muted: #7a7064;
+  --accent: #b8741a;
+  --accent-soft: #fbf0dd;
+  --income: #2f7d4f;
+  --expense: #b3412e;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgb(60 40 10 / 6%), 0 4px 16px rgb(60 40 10 / 5%);
+  color-scheme: light dark;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b1916;
+    --surface: #24211d;
+    --border: #3a352e;
+    --text: #f1ebe2;
+    --muted: #a69b8c;
+    --accent: #e0a84a;
+    --accent-soft: #3a2e1c;
+    --income: #6cc28f;
+    --expense: #ee8a78;
+    --shadow: none;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+h1, h2, h3 { margin: 0; line-height: 1.2; }
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+input:focus, select:focus, textarea:focus, button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+button {
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 8px;
+  padding: 0.5rem 0.9rem;
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+button:disabled { opacity: 0.6; cursor: progress; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+}
+
+.muted { color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
