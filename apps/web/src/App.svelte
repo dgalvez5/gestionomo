@@ -41,7 +41,7 @@
 
 <header>
   <div class="brand">
-    <img src="/favicon.svg" alt="" width="42" height="42" />
+    <img src="/logo.png" alt="" width="44" height="44" />
     <h1>Gestionomo</h1>
   </div>
   <div class="actions">
