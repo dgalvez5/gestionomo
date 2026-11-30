@@ -1,7 +1,7 @@
 <div align="center">
 
 <!-- Replace with your logo when ready -->
-<img src="docs/assets/logo.svg" alt="Gestionomo" width="96" />
+<img src="docs/assets/logo.svg" alt="Gestionomo, the bookkeeping gnome" width="120" />
 
 # Gestionomo
 
@@ -17,7 +17,7 @@ No accounts. No subscriptions. Your data never leaves your machine.
 [![Platforms](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Docker-555)](#-installation)
 [![Stars](https://img.shields.io/github/stars/dgalvez5/gestionomo?style=social)](https://github.com/dgalvez5/gestionomo)
 
-<img src="docs/assets/demo.gif" alt="Adding a receipt in Gestionomo" width="760" />
+<img src="docs/assets/screenshot.png" alt="Gestionomo main screen" width="760" />
 
 </div>
 
@@ -42,14 +42,16 @@ Spain has around three million *autónomos* (self-employed workers). Every quart
 
 | | Feature | Status |
 |---|---|---|
-| 🧾 | Expenses and received invoices, with attachments | 🚧 In progress |
+| 🧾 | Expenses and received invoices, with attachments | ✅ First version |
+| 💶 | Income tracking with VAT and IRPF withholding | ✅ First version |
+| 🧮 | Quarterly estimates for Modelo **303** (VAT) and **130** (income tax) | ✅ First version |
+| 📅 | Quarterly filing deadline | ✅ First version |
 | 📷 | Local OCR for receipts and PDFs | 📋 Planned |
-| 💶 | Income tracking (manual or CSV import from your invoicing tool) | 🚧 In progress |
+| 💶 | CSV import from your invoicing tool | 📋 Planned |
 | 🏦 | Bank statement import and reconciliation | 📋 Planned |
-| 🏷️ | Categories and auto-rules ("everything from Repsol is fuel") | 📋 Planned |
-| 🧮 | Quarterly estimates for Modelo **303** (VAT) and **130** (income tax) | 📋 Planned |
-| 📅 | Quarterly deadline reminders | 📋 Planned |
-| 📦 | Export for your accountant (spreadsheet + receipts ZIP) | 📋 Planned |
+| 🏷️ | Auto-rules ("everything from Repsol is fuel") | 📋 Planned |
+| 🖥️ | Desktop app with installer | 📋 Planned |
+| 📦 | Export for your accountant (spreadsheet + receipts ZIP) | ✅ First version |
 | 🐳 | Self-hosted Docker image for your server or NAS | 📋 Planned |
 
 ## ⚠️ What Gestionomo is not
@@ -70,14 +72,17 @@ Spain has around three million *autónomos* (self-employed workers). Every quart
 docker run -d -p 8080:8080 -v ./data:/data ghcr.io/dgalvez5/gestionomo
 ```
 
-**From source:**
+**From source** (requires [Node.js](https://nodejs.org) 22.13+ and [pnpm](https://pnpm.io)):
 
 ```bash
 git clone https://github.com/dgalvez5/gestionomo.git
 cd gestionomo
 pnpm install
-pnpm dev
+pnpm dev        # opens http://localhost:5173
 ```
+
+Production-like run: `pnpm build && pnpm start`, then open http://127.0.0.1:3210.
+Data (SQLite database and attachments) lives in `data/`; override with `GESTIONOMO_DATA`.
 
 ## 🧱 Architecture
 
@@ -86,26 +91,23 @@ A TypeScript monorepo. Every package is independent and reusable.
 ```
 gestionomo/
 ├─ apps/
-│  ├─ desktop/        → desktop app (Electron)
-│  ├─ server/         → local / self-hosted server (Node)
-│  └─ web/            → UI (Svelte)
+│  ├─ server/         → local server (Node + Hono + Node's built-in SQLite)
+│  └─ web/            → UI (Svelte 5 + Vite)
 └─ packages/
-   ├─ core/           → domain: expenses, income, categories, quarters. Zero dependencies.
-   ├─ db/             → SQLite storage and migrations
-   ├─ ocr/            → on-device receipt reading
-   ├─ bancos/         → bank statement importers (add yours!)
-   ├─ impuestos/      → Modelo 303 / 130 estimates
-   └─ export/         → accountant exports (XLSX, CSV, ZIP)
+   ├─ core/           → domain: entries, quarters, 303/130 estimates. Zero dependencies.
+   └─ export/         → accountant package: XLSX + receipts in a ZIP
 ```
+
+Coming next: `ocr` (receipt reading), `bancos` (bank importers, add yours!) and `apps/desktop` (Electron).
 
 **Golden rule:** `core` depends on nothing; everything else depends only on `core`.
 
-Code, commits and issues are in English. Spanish tax terms (`modelo303`, `irpf`, `norma43`) are kept as-is, since they have no useful translation.
+Identifiers, commits and issues are in English; code comments may be in Spanish. Spanish tax terms (`modelo303`, `irpf`, `norma43`) are kept as-is, since they have no useful translation.
 
 ## 🗺️ Roadmap
 
-- [ ] **v0.1 — Record:** expenses, income, categories, attachments
-- [ ] **v0.2 — Quarters:** 303/130 estimates, deadline reminders, accountant export
+- [x] **v0.1 — Record:** expenses, income, categories, attachments, 303/130 estimates
+- [ ] **v0.2 — Quarters:** ~~accountant export~~ ✅, editing entries, deadline reminders
 - [ ] **v0.3 — Banks:** statement import and reconciliation
 - [ ] **v0.4 — Receipts:** local OCR and auto-rules
 - [ ] **v1.0 — Stable:** signed installers and official Docker image

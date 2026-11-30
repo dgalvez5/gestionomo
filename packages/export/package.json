@@ -1,0 +1,23 @@
+{
+  "name": "@gestionomo/export",
+  "version": "0.1.0",
+  "description": "Exportación del trimestre para el gestor: Excel + justificantes en un ZIP.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@gestionomo/core": "workspace:*",
+    "exceljs": "^4.4.0",
+    "fflate": "^0.8.3"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

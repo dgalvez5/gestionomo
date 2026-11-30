@@ -12,3 +12,6 @@ data/
 *.db-journal
 *.db-wal
 *.db-shm
+
+# Ejemplos de exportación descomprimidos
+Gestionomo_*/

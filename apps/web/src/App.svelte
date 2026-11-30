@@ -41,14 +41,24 @@
 
 <header>
   <div class="brand">
-    <img src="/favicon.svg" alt="" width="32" height="32" />
+    <img src="/favicon.svg" alt="" width="42" height="42" />
     <h1>Gestionomo</h1>
   </div>
-  <nav class="quarter" aria-label="Trimestre">
-    <button onclick={() => move(-1)} aria-label="Trimestre anterior">‹</button>
-    <strong class="num">{quarterLabel(quarter)}</strong>
-    <button onclick={() => move(1)} aria-label="Trimestre siguiente">›</button>
-  </nav>
+  <div class="actions">
+    <nav class="quarter" aria-label="Trimestre">
+      <button onclick={() => move(-1)} aria-label="Trimestre anterior">‹</button>
+      <strong class="num">{quarterLabel(quarter)}</strong>
+      <button onclick={() => move(1)} aria-label="Trimestre siguiente">›</button>
+    </nav>
+    <a
+      class="export"
+      href={api.exportUrl(quarter)}
+      download
+      title="Descarga un ZIP con el Excel del trimestre y todos los justificantes"
+    >
+      📦 Exportar para el gestor
+    </a>
+  </div>
 </header>
 
 <main>
@@ -88,6 +98,23 @@
     font-size: 1.35rem;
     letter-spacing: -0.01em;
   }
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .export {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 0.5rem 0.9rem;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+  .export:hover { filter: brightness(1.08); }
   .quarter {
     display: flex;
     align-items: center;

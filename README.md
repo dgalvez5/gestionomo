@@ -1,7 +1,7 @@
 <div align="center">
 
 <!-- Sustituye por tu logo cuando lo tengas -->
-<img src="docs/assets/logo.svg" alt="Gestionomo" width="96" />
+<img src="docs/assets/logo.svg" alt="Gestionomo, el gnomo de las cuentas" width="120" />
 
 # Gestionomo
 
@@ -20,8 +20,8 @@ Sin cuentas. Sin suscripciones. Sin mandar tus datos a la nube de nadie.
 
 [Instalación](#-instalación) · [Funciones](#-qué-hace) · [Qué no es](#️-qué-no-es-gestionomo) · [Hoja de ruta](#️-hoja-de-ruta) · [Contribuir](#-contribuir)
 
-<!-- Un GIF de 5-10 segundos: arrastrar un ticket → aparece el gasto → el resumen del trimestre se actualiza -->
-<img src="docs/assets/demo.gif" alt="Añadiendo un ticket en Gestionomo" width="760" />
+<!-- Cuando puedas, sustitúyelo por un GIF de 5-10 segundos: arrastrar un ticket → aparece el gasto → el resumen se actualiza -->
+<img src="docs/assets/screenshot.png" alt="Pantalla principal de Gestionomo" width="760" />
 
 </div>
 
@@ -44,14 +44,16 @@ Ser autónomo en España es una carrera de obstáculos trimestral: tickets perdi
 
 | | Función | Estado |
 |---|---|---|
-| 🧾 | Registro de gastos y facturas recibidas, con adjuntos | 🚧 En desarrollo |
+| 🧾 | Registro de gastos y facturas recibidas, con adjuntos | ✅ Primera versión |
+| 💶 | Registro de ingresos con IVA y retención de IRPF | ✅ Primera versión |
+| 🧮 | Estimación trimestral de los modelos **303** (IVA) y **130** (IRPF) | ✅ Primera versión |
+| 📅 | Plazo de presentación del trimestre | ✅ Primera versión |
 | 📷 | Lectura automática de tickets y PDF (OCR local) | 📋 Planificado |
-| 💶 | Registro de ingresos (manual o importando CSV de tu programa de facturación) | 🚧 En desarrollo |
+| 💶 | Importar ingresos desde CSV de tu programa de facturación | 📋 Planificado |
 | 🏦 | Importar extractos bancarios y conciliar movimientos | 📋 Planificado |
-| 🏷️ | Categorías y reglas automáticas ("todo lo de Repsol es combustible") | 📋 Planificado |
-| 🧮 | Estimación trimestral de los modelos **303** (IVA) y **130** (IRPF) | 📋 Planificado |
-| 📅 | Avisos de plazos trimestrales | 📋 Planificado |
-| 📦 | Exportación para tu gestor (Excel + justificantes en ZIP) | 📋 Planificado |
+| 🏷️ | Reglas automáticas ("todo lo de Repsol es combustible") | 📋 Planificado |
+| 🖥️ | Aplicación de escritorio con instalador | 📋 Planificado |
+| 📦 | Exportación para tu gestor (Excel + justificantes en ZIP) | ✅ Primera versión |
 | 🐳 | Versión self-hosted con Docker para tu servidor o NAS | 📋 Planificado |
 
 > Este proyecto está en sus primeras fases. Dale a ⭐ y a **Watch → Releases** para enterarte cuando salga la primera versión.
@@ -74,14 +76,17 @@ Ser autónomo en España es una carrera de obstáculos trimestral: tickets perdi
 docker run -d -p 8080:8080 -v ./datos:/data ghcr.io/dgalvez5/gestionomo
 ```
 
-**Desde el código:**
+**Desde el código** (necesitas [Node.js](https://nodejs.org) 22.13 o superior y [pnpm](https://pnpm.io)):
 
 ```bash
 git clone https://github.com/dgalvez5/gestionomo.git
 cd gestionomo
 pnpm install
-pnpm dev
+pnpm dev        # abre http://localhost:5173
 ```
+
+Para usarlo sin modo desarrollo: `pnpm build && pnpm start` y abre http://127.0.0.1:3210.
+Tus datos se guardan en la carpeta `data/` (base de datos SQLite y adjuntos). Para cambiarla, usa la variable `GESTIONOMO_DATA`.
 
 ## 🧱 Arquitectura
 
@@ -90,24 +95,21 @@ Monorepo en TypeScript. Cada pieza es un paquete independiente que puedes reutil
 ```
 gestionomo/
 ├─ apps/
-│  ├─ desktop/        → aplicación de escritorio (Electron)
-│  ├─ server/         → servidor local / self-hosted (Node)
-│  └─ web/            → interfaz (Svelte)
+│  ├─ server/         → servidor local (Node + Hono + SQLite nativo de Node)
+│  └─ web/            → interfaz (Svelte 5 + Vite)
 └─ packages/
-   ├─ core/           → dominio: gastos, ingresos, categorías, trimestres. Sin dependencias.
-   ├─ db/             → almacenamiento SQLite y migraciones
-   ├─ ocr/            → lectura local de tickets y facturas
-   ├─ bancos/         → importadores de extractos (¡añade el tuyo!)
-   ├─ impuestos/      → estimaciones 303 / 130
-   └─ export/         → paquetes para el gestor (Excel, CSV, ZIP)
+   ├─ core/           → dominio: apuntes, trimestres, estimaciones 303/130. Sin dependencias.
+   └─ export/         → paquete para el gestor: Excel + justificantes en ZIP
 ```
+
+Próximos paquetes: `ocr` (lectura de tickets), `bancos` (importadores, ¡añade el tuyo!) y `apps/desktop` (Electron).
 
 **Regla de oro:** `core` no depende de nadie, y el resto solo depende de `core`.
 
 ## 🗺️ Hoja de ruta
 
-- [ ] **v0.1 — Registrar:** gastos, ingresos, categorías y adjuntos
-- [ ] **v0.2 — Trimestres:** estimación 303/130, avisos de plazos y exportación para el gestor
+- [x] **v0.1 — Registrar:** gastos, ingresos, categorías, adjuntos y estimación 303/130
+- [ ] **v0.2 — Trimestres:** ~~exportación para el gestor~~ ✅, edición de apuntes y avisos de plazos
 - [ ] **v0.3 — Bancos:** importación de extractos y conciliación
 - [ ] **v0.4 — Tickets:** OCR local y reglas automáticas
 - [ ] **v1.0 — Estable:** instaladores firmados e imagen Docker oficial

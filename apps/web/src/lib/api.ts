@@ -23,4 +23,5 @@ export const api = {
   createEntry: (form: FormData) => request<Entry>("/api/entries", { method: "POST", body: form }),
   deleteEntry: (id: number) => request<void>(`/api/entries/${id}`, { method: "DELETE" }),
   attachmentUrl: (name: string) => `/api/attachments/${name}`,
+  exportUrl: (q: Quarter) => `/api/export?${qs(q)}`,
 };

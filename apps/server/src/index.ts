@@ -7,6 +7,7 @@ import { serve } from "@hono/node-server";
 import { serveStatic } from "@hono/node-server/serve-static";
 import { Hono } from "hono";
 import { quarterOf, summarizeQuarter, validateNewEntry, type Quarter } from "@gestionomo/core";
+import { buildQuarterExport } from "@gestionomo/export";
 import { openDatabase } from "./db.ts";
 
 const ROOT = resolve(fileURLToPath(import.meta.url), "../../../..");
@@ -101,7 +102,25 @@ const api = new Hono()
     return c.json(summarizeQuarter(db.listEntriesOfYear(q.year), q));
   })
 
-  .get("/categories", (c) => c.json(db.listCategories()));
+  .get("/categories", (c) => c.json(db.listCategories()))
+
+  .get("/export", async (c) => {
+    const q = parseQuarter(c.req.query("year"), c.req.query("quarter"));
+    const result = await buildQuarterExport({
+      entries: db.listEntriesOfYear(q.year),
+      quarter: q,
+      readAttachment: async (name) => {
+        const path = join(ATTACHMENTS_DIR, name);
+        return existsSync(path) ? new Uint8Array(await readFile(path)) : null;
+      },
+    });
+    if (result.missingAttachments.length > 0)
+      console.warn(`⚠️  Adjuntos no encontrados en disco: ${result.missingAttachments.join(", ")}`);
+    return c.body(result.zip as Uint8Array<ArrayBuffer>, 200, {
+      "Content-Type": "application/zip",
+      "Content-Disposition": `attachment; filename="${result.fileName}"`,
+    });
+  });
 
 const app = new Hono().route("/api", api);
 
